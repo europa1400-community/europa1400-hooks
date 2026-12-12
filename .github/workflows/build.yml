@@ -27,7 +27,15 @@ jobs:
       - name: Set up Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.14.1
+          version: 0.17.1
+
+      - name: Check Zig sources and build script
+        run: |
+          zig fmt --check build.zig src/injector.zig tools/clean.zig
+          zig build
+          zig build clean
+          test ! -e zig-out
+          zig build-exe src/injector.zig -target x86-windows-gnu -lkernel32 -femit-bin="$RUNNER_TEMP/zig-injector.exe"
 
       - name: Build DLLs and injector
         run: make all

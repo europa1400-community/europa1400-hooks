@@ -26,16 +26,16 @@ This project was created to fix those issues by intercepting and patching the pr
 - MinHook vendored as a submodule and built from source
 
 ## Requirements
-- [Zig](https://ziglang.org/) (tested with Zig 0.11+)
-- `ar` and `zip` utilities (for packaging)
+- [Zig 0.17.1](https://ziglang.org/download/)
+- GNU Make and `zip` (for the release build and packaging)
 - Git (for submodules)
 
 ## Getting Started
 
 1. **Clone the repository and initialize submodules:**
    ```sh
-   git clone https://github.com/yourusername/The-Guild-1-HookDLLs.git
-   cd The-Guild-1-HookDLLs
+   git clone https://github.com/europa1400-community/europa1400-hooks.git
+   cd europa1400-hooks
    git submodule update --init --recursive
    ```
 
@@ -48,7 +48,7 @@ This project was created to fix those issues by intercepting and patching the pr
    ```sh
    make package
    ```
-   This will create `The-Guild-1-HookDLLs.zip` containing all release artifacts.
+   This will create `The-Guild-1-HookDLLs-x86-windows-gnu.zip` containing all release artifacts.
 
 4. **Clean build artifacts:**
    ```sh
@@ -57,9 +57,18 @@ This project was created to fix those issues by intercepting and patching the pr
 
 ## Makefile Targets
 - `make all`      — Build all DLLs and the injector
-- `make install`  — Copy artifacts to the `release/` directory
 - `make package`  — Create a zip file for distribution
 - `make clean`    — Remove all build and release artifacts
+
+## Zig build
+
+Run `zig build` after initializing the submodule to cross-compile the C injector
+and DLLs for `x86-windows-gnu`. Artifacts are installed under `zig-out/` by
+default. Use `zig build clean` to remove `zig-out/` and any legacy `zig-cache/`.
+Use `make package` to create the release ZIP.
+
+The standalone Zig injector is experimental. To compile it separately, run
+`zig build-exe src/injector.zig -target x86-windows-gnu -lkernel32`.
 
 ## Directory Structure
 - `src/`           — Source code for hooks and injector
@@ -80,8 +89,8 @@ This project was created to fix those issues by intercepting and patching the pr
 ## How to use
 
 1. **Build and package the project:**
-   - Run `make package` to produce `The-Guild-1-HookDLLs.zip` in the project root.
-   - Unzip this file. Inside the `release/` directory, you'll find the DLLs and the injector executable.
+   - Run `make package` to produce `The-Guild-1-HookDLLs-x86-windows-gnu.zip` in the project root.
+   - Unzip the archive. The package directory contains the injector and launch scripts, with the DLLs in its `Server/` subdirectory.
 
 2. **Prepare the game:**
    - Make a backup of your previous `hook_kernel32.dll` and `hook_ws2_32.dll` in the game server directory (if present).
